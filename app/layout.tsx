@@ -1,0 +1,30 @@
+import "./globals.css";
+import type { Metadata } from "next";
+import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "McQuilter Recipes — Diabetic-Friendly, High-Protein Recipes",
+  description:
+    "Diabetic-friendly, high-protein, lower-sugar recipes from McQuilter. Starting with four protein cheesecakes.",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        <header className="site">
+          <Link className="brand" href="/">McQuilter Recipes</Link>
+          <nav>
+            <Link href="/">All recipes</Link>
+          </nav>
+        </header>
+        <main>{children}</main>
+        <footer>
+          Nutrition figures are estimates, not medical advice.
+          <br />
+          McQuilter Recipes is a static site — no account, no tracking, no server.
+        </footer>
+      </body>
+    </html>
+  );
+}
