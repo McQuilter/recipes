@@ -11,6 +11,7 @@ export default function Home() {
         the paleo / keto mains are built the same way: a big portion of meat
         or fish, a big pile of greens, healthy fat, and almost no carbs.
       </p>
+      <p><Link className="btn" href="/shopping-list/">One week, one shopping list</Link></p>
       <div className="callout">
         Blend the cottage cheese first, on its own, until totally smooth.
         That is what makes these taste like real cheesecake, not cottage cheese.

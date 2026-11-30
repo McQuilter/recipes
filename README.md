@@ -28,6 +28,10 @@ Pushes to `main` deploy automatically via `.github/workflows/pages.yml`
 If the site is not live yet, enable Pages in the repo:
 Settings → Pages → Build and deployment → Source: GitHub Actions.
 
+## Meal plan
+
+`/shopping-list/` is a 7-day plan for 2 people, with a consolidated shopping list, built only from recipes in `lib/recipes.ts` and `lib/paleo.ts`. Dessert is one slice a night from a single cheesecake baked at the start of the week.
+
 ## Adding a recipe
 
 Add an entry to `lib/recipes.ts` (slug, nutrition, ingredients, steps).
