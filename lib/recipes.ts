@@ -1,4 +1,13 @@
 import { paleoRecipes, paleoRecipes2 } from "./paleo";
+import { frenchRecipes } from "./cuisines/french";
+import { italianRecipes } from "./cuisines/italian";
+import { indianRecipes } from "./cuisines/indian";
+import { russianRecipes } from "./cuisines/russian";
+import { mexicanRecipes } from "./cuisines/mexican";
+import { japaneseRecipes } from "./cuisines/japanese";
+import { chineseRecipes } from "./cuisines/chinese";
+import { thaiRecipes } from "./cuisines/thai";
+import { mediterraneanRecipes } from "./cuisines/mediterranean";
 
 export type Recipe = {
   slug: string;
@@ -225,7 +234,7 @@ const cheesecakeRecipes: Recipe[] = [
   },
 ];
 
-export const recipes: Recipe[] = [...cheesecakeRecipes, ...paleoRecipes, ...paleoRecipes2];
+export const recipes: Recipe[] = [...cheesecakeRecipes, ...paleoRecipes, ...paleoRecipes2, ...frenchRecipes, ...italianRecipes, ...indianRecipes, ...russianRecipes, ...mexicanRecipes, ...japaneseRecipes, ...chineseRecipes, ...thaiRecipes, ...mediterraneanRecipes];
 
 export function getRecipe(slug: string): Recipe | undefined {
   return recipes.find((r) => r.slug === slug);

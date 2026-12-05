@@ -1,16 +1,54 @@
 import Link from "next/link";
 import { recipes } from "../lib/recipes";
 
+const cuisineGroups: { label: string; tags: string[] }[] = [
+  { label: "French", tags: ["French"] },
+  { label: "Italian", tags: ["Italian"] },
+  { label: "Indian", tags: ["Indian"] },
+  { label: "Russian / Eastern European", tags: ["Russian", "Eastern European"] },
+  { label: "Mexican", tags: ["Mexican"] },
+  { label: "Japanese", tags: ["Japanese"] },
+  { label: "Chinese / Asian", tags: ["Chinese", "Asian"] },
+  { label: "Thai / Korean / Vietnamese", tags: ["Thai", "Korean", "Vietnamese"] },
+  { label: "Mediterranean / Greek / Middle Eastern", tags: ["Mediterranean", "Greek", "Middle Eastern"] },
+];
+
+function countCuisine(tags: string[]): number {
+  const slugs = new Set(recipes.filter((r) => r.tags.some((t) => tags.includes(t))).map((r) => r.slug));
+  return slugs.size;
+}
+
 export default function Home() {
   return (
     <>
       <h1>Diabetic-friendly recipes, higher in protein, lower in sugar</h1>
       <p className="lede">
-        Meat and leafy greens first, sugar and grains last. The cheesecakes
-        swap most of the sugar and regular crust for protein and fiber, and
-        the paleo / keto mains are built the same way: a big portion of meat
-        or fish, a big pile of greens, healthy fat, and almost no carbs.
+        {recipes.length} recipes, from 4 protein cheesecakes and 25 paleo /
+        keto mains to French, Italian, Indian, Russian, Mexican, Japanese,
+        Chinese, Thai, Korean, Vietnamese, and Mediterranean dishes, all
+        adapted the same way. Meat and leafy greens first, sugar and grains
+        last. The cheesecakes swap most of the sugar and regular crust for
+        protein and fiber, and the mains are built the same way: a big
+        portion of meat or fish, a big pile of greens, healthy fat, and
+        almost no carbs.
       </p>
+      <div className="card">
+        <h3>Recipes by cuisine</h3>
+        <p>
+          <small>
+            Counts are computed from the recipes on this page, so they stay
+            right as recipes are added.
+          </small>
+        </p>
+        <ul>
+          {cuisineGroups.map((g) => (
+            <li key={g.label}>
+              {g.label}: {countCuisine(g.tags)}
+            </li>
+          ))}
+          <li>Cheesecakes and paleo / keto mains: {recipes.length - cuisineGroups.reduce((n, g) => n + countCuisine(g.tags), 0)}</li>
+        </ul>
+      </div>
       <p><Link className="btn" href="/shopping-list/">One week, one shopping list</Link></p>
       <div className="callout">
         Blend the cottage cheese first, on its own, until totally smooth.

@@ -2,6 +2,8 @@
 
 Diabetic-friendly, high-protein, lower-sugar recipes. Static Next.js site, no backend.
 
+244 recipes: 4 cheesecakes, 25 paleo/keto mains, and 215 more across French, Italian, Indian, Russian, Mexican, Japanese, Chinese, Thai/Korean/Vietnamese, and Mediterranean cuisines.
+
 Live site (after GitHub Pages is enabled): https://mcquilter.github.io/recipes/
 
 ## Local development
