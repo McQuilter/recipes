@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { recipes } from "../lib/recipes";
+import RecipeFilters from "../components/RecipeFilters";
 
 const cuisineGroups: { label: string; tags: string[] }[] = [
   { label: "French", tags: ["French"] },
@@ -55,30 +56,8 @@ export default function Home() {
         That is what makes these taste like real cheesecake, not cottage cheese.
         Do not overbake — the jiggle sets up as it chills.
       </div>
-      <div className="grid">
-        {recipes.map((r) => (
-          <article className="card" key={r.slug}>
-            <h3>
-              <Link href={`/recipes/${r.slug}/`}>{r.title}</Link>
-            </h3>
-            <p>{r.description}</p>
-            <p>
-              <strong>{r.proteinGrams}g protein</strong> · {r.netCarbsGrams}g net carbs ·{" "}
-              {r.sugarGrams}g sugar · {r.calories} cal
-              <br />
-              <small>
-                {r.servings} servings · {r.prepMinutes} min prep · {r.cookMinutes} min bake · chill {r.chill}
-              </small>
-            </p>
-            <p>
-              {r.tags.map((t) => (
-                <span className="tag" key={t}>{t}</span>
-              ))}
-            </p>
-            <Link className="btn" href={`/recipes/${r.slug}/`}>View recipe</Link>
-          </article>
-        ))}
-      </div>
+      <RecipeFilters recipes={recipes} />
+
       <h2>Complete meal ideas</h2>
       <p>Three full days, built from the recipes above. Each day is roughly 1,400 to 1,700 calories, 110 to 140g protein, and under 30g net carbs, before the cheesecake slice.</p>
       <div className="card">
