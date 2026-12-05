@@ -50,7 +50,7 @@ export default function Home() {
           <li>Cheesecakes and paleo / keto mains: {recipes.length - cuisineGroups.reduce((n, g) => n + countCuisine(g.tags), 0)}</li>
         </ul>
       </div>
-      <p><Link className="btn" href="/shopping-list/">One week, one shopping list</Link></p>
+      <p><Link className="btn" href="/shopping-list/">One week, one shopping list</Link> <Link className="btn secondary" href="/weekly-plans/">52 weeks of meal plans</Link></p>
       <div className="callout">
         Blend the cottage cheese first, on its own, until totally smooth.
         That is what makes these taste like real cheesecake, not cottage cheese.
