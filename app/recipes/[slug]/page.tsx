@@ -1,6 +1,16 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { recipes, getRecipe } from "../../../lib/recipes";
+
+export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
+  const recipe = getRecipe(params.slug);
+  if (!recipe) return { title: "Recipe not found — McQuilter Recipes" };
+  return {
+    title: `${recipe.title} — McQuilter Recipes`,
+    description: `${recipe.description} ${recipe.proteinGrams}g protein, ${recipe.netCarbsGrams}g net carbs per serving.`,
+  };
+}
 
 export function generateStaticParams() {
   return recipes.map((r) => ({ slug: r.slug }));
@@ -21,7 +31,7 @@ export default function RecipePage({ params }: { params: { slug: string } }) {
         ))}
       </p>
       <div className="nutrition">
-        <div><strong>{recipe.calories}</strong><span>calories / slice</span></div>
+        <div><strong>{recipe.calories}</strong><span>calories / serving</span></div>
         <div><strong>{recipe.proteinGrams}g</strong><span>protein</span></div>
         <div><strong>{recipe.netCarbsGrams}g</strong><span>net carbs</span></div>
         <div><strong>{recipe.sugarGrams}g</strong><span>sugar</span></div>
@@ -30,11 +40,12 @@ export default function RecipePage({ params }: { params: { slug: string } }) {
       </div>
       <p>
         <small>
-          {recipe.servings} servings · {recipe.prepMinutes} min prep ·{" "}
-          {recipe.cookMinutes} min bake · chill {recipe.chill}
+          {recipe.servings} servings · {recipe.prepMinutes} min prep
+          {recipe.cookMinutes > 0 ? ` · ${recipe.cookMinutes} min ${recipe.crust.length > 0 ? "bake" : "cook"}` : ""}
+          {recipe.chill && recipe.chill !== "Serve right away" ? ` · ${recipe.chill}` : ""}
         </small>
       </p>
-      <p><small>Nutrition is an estimate per slice, not medical advice.</small></p>
+      <p><small>Nutrition is an estimate per serving, not medical advice.</small></p>
 
       <h2>Ingredients</h2>
       {recipe.crust.length > 0 ? (
@@ -64,10 +75,14 @@ export default function RecipePage({ params }: { params: { slug: string } }) {
         {recipe.steps.map((s, idx) => (<li key={idx}>{s}</li>))}
       </ol>
 
-      <h2>Tips</h2>
-      <ul>
-        {recipe.tips.map((t, idx) => (<li key={idx}>{t}</li>))}
-      </ul>
+      {recipe.tips.length > 0 ? (
+        <>
+          <h2>Tips</h2>
+          <ul>
+            {recipe.tips.map((t, idx) => (<li key={idx}>{t}</li>))}
+          </ul>
+        </>
+      ) : null}
 
       <p><Link className="btn secondary" href="/">&larr; Back to all recipes</Link></p>
     </>

@@ -40,7 +40,7 @@ Settings → Pages → Build and deployment → Source: GitHub Actions.
 
 ## Adding a recipe
 
-Add an entry to `lib/recipes.ts` (slug, nutrition, ingredients, steps).
+Add an entry to `lib/recipes.ts` (cheesecakes), `lib/paleo.ts` (paleo / keto mains), or the matching file under `lib/cuisines/` (world cuisines) — slug, nutrition, ingredients, steps. Run `tools/generate-weeks.py` afterwards if you want the new recipe in the 52 weekly plans.
 The home page and the `/recipes/[slug]/` page are generated from it —
 no other files need to change.
 

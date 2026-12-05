@@ -126,9 +126,9 @@ export default function RecipeFilters({ recipes }: { recipes: Recipe[] }) {
 
   return (
     <>
-      <div className="card">
+      <div className="card filters">
         <h3>Narrow it down</h3>
-        <p>
+        <p aria-live="polite">
           <small>
             Showing {filtered.length} of {recipes.length} recipes. Pick from
             the dropdowns, or type to search. Filters combine, so French +
@@ -232,9 +232,11 @@ export default function RecipeFilters({ recipes }: { recipes: Recipe[] }) {
                 <span className="tag">{cuisineOf(r)}</span>
                 <span className="tag">{proteinOf(r)}</span>
                 <span className="tag">{courseOf(r)}</span>
-                {r.tags.map((t) => (
-                  <span className="tag" key={t}>{t}</span>
-                ))}
+                {r.tags
+                  .filter((t) => t !== cuisineOf(r) && t !== proteinOf(r) && t !== courseOf(r))
+                  .map((t) => (
+                    <span className="tag" key={t}>{t}</span>
+                  ))}
               </p>
               <Link className="btn" href={`/recipes/${r.slug}/`}>View recipe</Link>
             </article>

@@ -99,7 +99,7 @@ export default function WeekPage({ params }: { params: { week: string } }) {
           top-up keeps the second half of the week fresh.
         </small>
       </p>
-      <ul>
+      <ul className="checklist">
         {ingredients.map((item) => (
           <li key={item}>
             <label>

@@ -55,7 +55,7 @@ export default function ShoppingList() {
       {shoppingList.map((g) => (
         <section key={g.group}>
           <h3>{g.group}</h3>
-          <ul>
+          <ul className="checklist">
             {g.items.map((item) => (
               <li key={item}>
                 <label>

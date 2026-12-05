@@ -24,7 +24,7 @@ export default function Home() {
     <>
       <h1>Diabetic-friendly recipes, higher in protein, lower in sugar</h1>
       <p className="lede">
-        {recipes.length} recipes, from 4 protein cheesecakes and 25 paleo /
+        {recipes.length} recipes, from 6 protein cheesecakes and 25 paleo /
         keto mains to French, Italian, Indian, Russian, Mexican, Japanese,
         Chinese, Thai, Korean, Vietnamese, and Mediterranean dishes, all
         adapted the same way. Meat and leafy greens first, sugar and grains
@@ -59,7 +59,7 @@ export default function Home() {
       <RecipeFilters recipes={recipes} />
 
       <h2>Complete meal ideas</h2>
-      <p>Three full days, built from the recipes above. Each day is roughly 1,400 to 1,700 calories, 110 to 140g protein, and under 30g net carbs, before the cheesecake slice.</p>
+      <p>Four full days, built from the recipes above. Each day is roughly 1,400 to 1,700 calories, 110 to 140g protein, and under 30g net carbs, before the cheesecake slice.</p>
       <div className="card">
         <h3>Day 1 — Steak day</h3>
         <p><strong>Breakfast:</strong> Steak and Eggs with Sauteed Spinach and Mushrooms, plus coffee with cream.<br />
@@ -90,8 +90,12 @@ export default function Home() {
       </div>
       <h2>How to add a recipe</h2>
       <p>
-        Add an entry to <code>lib/recipes.ts</code>. The home page and the
-        recipe page are generated from it — no other files need to change.
+        Add an entry to <code>lib/recipes.ts</code> for a cheesecake,
+        <code>lib/paleo.ts</code> for a paleo / keto main, or the matching
+        file under <code>lib/cuisines/</code> for a world-cuisine dish.
+        The home page, the recipe page, the filters, and the weekly
+        plans are all generated from those files — no other files need
+        to change.
       </p>
     </>
   );
