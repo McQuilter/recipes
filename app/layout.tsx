@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "McQuilter Recipes — Diabetic-Friendly, High-Protein Recipes",
   description:
     "244 diabetic-friendly, high-protein, lower-sugar recipes from McQuilter: 6 protein cheesecakes, paleo / keto mains, and French, Italian, Indian, Russian, Mexican, Japanese, Chinese, Thai, Korean, Vietnamese, and Mediterranean dishes, plus 52 weekly meal plans.",
-  icons: { icon: "/favicon.svg" },
+  icons: { icon: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/favicon.svg` },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
