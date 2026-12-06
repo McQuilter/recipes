@@ -225,7 +225,9 @@ export default function RecipeFilters({ recipes }: { recipes: Recipe[] }) {
                 {r.sugarGrams}g sugar · {r.calories} cal
                 <br />
                 <small>
-                  {r.servings} servings · {r.prepMinutes} min prep · {r.cookMinutes} min bake · chill {r.chill}
+                  {r.servings} servings · {r.prepMinutes} min prep
+                  {r.cookMinutes > 0 ? ` · ${r.cookMinutes} min ${r.crust.length > 0 ? "bake" : "cook"}` : ""}
+                  {r.chill && r.chill !== "Serve right away" ? ` · ${r.chill}` : ""}
                 </small>
               </p>
               <p>
