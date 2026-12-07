@@ -25,6 +25,14 @@ function firstCuisineRecipe(tags: string[]) {
   return recipes.find((r) => r.tags.some((t) => tags.includes(t)));
 }
 
+
+const gallery = [
+  { slug: "french-coq-au-vin", image: "/coq-au-vin.jpg", alt: "Coq au vin, braised chicken in red wine sauce with mushrooms and pearl onions" },
+  { slug: "italian-chicken-piccata", image: "/chicken-piccata.jpg", alt: "Chicken piccata with lemon caper sauce over zucchini noodles and greens" },
+  { slug: "indian-tandoori-chicken", image: "/tandoori-chicken.jpg", alt: "Tandoori chicken with lemon, cilantro, and cucumber" },
+  { slug: "mexican-carnitas-lettuce-wraps", image: "/carnitas.jpg", alt: "Carnitas in lettuce wraps with avocado, lime, and cilantro" },
+];
+
 const featured = [
   { slug: "classic-vanilla-protein-cheesecake", image: "/cheesecake.jpg", alt: "A slice of vanilla protein cheesecake with blueberries on a cream plate" },
   { slug: "seared-salmon-garlicky-swiss-chard", image: "/salmon.jpg", alt: "Seared salmon over garlicky Swiss chard with lemon wedges" },
@@ -69,6 +77,7 @@ export default function Home() {
       </div>
 
       <section aria-labelledby="cuisines-heading">
+        <p className="section-eyebrow">10 cuisines</p>
         <h2 id="cuisines-heading">Cook around the world</h2>
         <p>Every cuisine, adapted the same way. No grains, no potatoes, no added sugar.</p>
         <div className="cuisine-grid">
@@ -76,7 +85,10 @@ export default function Home() {
             const sample = firstCuisineRecipe(g.tags);
             return (
               <article className="cuisine-tile" key={g.label} style={{ "--tile": g.accent } as React.CSSProperties}>
-                <p className="cuisine-count">{countCuisine(g.tags)} recipes</p>
+                <div className="tile-head">
+                  <p className="cuisine-count">{countCuisine(g.tags)} recipes</p>
+                  <div className="patchwork" aria-hidden="true"><span /><span /><span /><span /></div>
+                </div>
                 <h3>{g.label}</h3>
                 <p>{g.blurb}</p>
                 {sample ? (
@@ -86,7 +98,10 @@ export default function Home() {
             );
           })}
           <article className="cuisine-tile" style={{ "--tile": "#a34a28" } as React.CSSProperties}>
-            <p className="cuisine-count">{recipes.length - cuisineGroups.reduce((n, g) => n + countCuisine(g.tags), 0)} recipes</p>
+            <div className="tile-head">
+              <p className="cuisine-count">{recipes.length - cuisineGroups.reduce((n, g) => n + countCuisine(g.tags), 0)} recipes</p>
+              <div className="patchwork" aria-hidden="true"><span /><span /><span /><span /></div>
+            </div>
             <h3>Cheesecakes and paleo / keto mains</h3>
             <p>Where it all started. Steak, salmon, and six cheesecakes.</p>
             <p><small>Try: <Link href="/recipes/classic-vanilla-protein-cheesecake/">Classic Vanilla Protein Cheesecake</Link></small></p>
@@ -95,6 +110,7 @@ export default function Home() {
       </section>
 
       <section aria-labelledby="featured-heading">
+        <p className="section-eyebrow">Our favourites</p>
         <h2 id="featured-heading">Start with these three</h2>
         <p>The three dishes that explain the whole site.</p>
         <div className="featured-grid">
@@ -120,7 +136,34 @@ export default function Home() {
         </div>
       </section>
 
+      <section aria-labelledby="gallery-heading">
+        <p className="section-eyebrow">From the table</p>
+        <h2 id="gallery-heading">Four dishes, four cuisines</h2>
+        <p>Same rules, different flavours. Click any photo for the full recipe.</p>
+        <div className="gallery-grid">
+          {gallery.map((f) => {
+            const r = getRecipe(f.slug);
+            if (!r) return null;
+            return (
+              <article className="card gallery-card" key={f.slug}>
+                <Link href={`/recipes/${r.slug}/`} aria-label={r.title}>
+                  <img src={`${basePath}${f.image}`} alt={f.alt} width={800} height={533} loading="lazy" />
+                </Link>
+                <h3>
+                  <Link href={`/recipes/${r.slug}/`}>{r.title}</Link>
+                </h3>
+                <p>
+                  <span className="protein-badge">{r.proteinGrams}g protein</span> {r.netCarbsGrams}g net carbs · {r.calories} cal
+                </p>
+                <Link className="btn" href={`/recipes/${r.slug}/`}>View recipe</Link>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
       <section aria-labelledby="how-heading">
+        <p className="section-eyebrow">The method</p>
         <h2 id="how-heading">How every recipe works</h2>
         <div className="how-grid">
           <article className="card"><h3>1 · Meat and fish first</h3><p>A big portion of meat or fish. That is where the protein comes from, and what keeps you full.</p></article>

@@ -3,6 +3,18 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { recipes, getRecipe } from "../../../lib/recipes";
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+function bannerFor(recipe: { slug: string; tags: string[] }): string {
+  if (recipe.slug.includes("cheesecake")) return "/cheesecake.jpg";
+  if (recipe.tags.includes("French")) return "/coq-au-vin.jpg";
+  if (recipe.tags.includes("Italian")) return "/chicken-piccata.jpg";
+  if (recipe.tags.includes("Indian")) return "/tandoori-chicken.jpg";
+  if (recipe.tags.includes("Mexican")) return "/carnitas.jpg";
+  if (recipe.slug.includes("salmon")) return "/salmon.jpg";
+  return "/hero.jpg";
+}
+
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const recipe = getRecipe(params.slug);
   if (!recipe) return { title: "Recipe not found — McQuilter Recipes" };
@@ -22,6 +34,10 @@ export default function RecipePage({ params }: { params: { slug: string } }) {
 
   return (
     <>
+      <img className="recipe-banner" src={`${basePath}${bannerFor(recipe)}`} alt="" width={1200} height={300} />
+      <div className="quilt-strip" aria-hidden="true">
+        {Array.from({ length: 24 }).map((_, i) => <span key={i} />)}
+      </div>
       <p><Link href="/">&larr; All recipes</Link></p>
       <h1>{recipe.title}</h1>
       <p className="lede">{recipe.description}</p>
@@ -48,6 +64,7 @@ export default function RecipePage({ params }: { params: { slug: string } }) {
       <p><small>Nutrition is an estimate per serving, not medical advice.</small></p>
 
       <h2>Ingredients</h2>
+      <div className="ingredients-grid">
       {recipe.crust.length > 0 ? (
         <>
           <h3>Crust</h3>
@@ -68,10 +85,11 @@ export default function RecipePage({ params }: { params: { slug: string } }) {
           </ul>
         </>
       ) : null}
+      </div>
 
       <h2>Method</h2>
       {recipe.crust.length > 0 ? (<p><small>Bake at 325F in a 9-inch springform pan. Chill at least 4 hours, overnight is best.</small></p>) : null}
-      <ol>
+      <ol className="method">
         {recipe.steps.map((s, idx) => (<li key={idx}>{s}</li>))}
       </ol>
 
